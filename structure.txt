@@ -1,0 +1,23 @@
+.
+├── docker
+│   └── Dockerfile
+├── docker-compose.yml
+├── docs
+│   ├── ARCHITECTURE.md
+│   └── DEVELOPMENT.md
+├── frontend
+│   ├── next.config.js
+│   ├── package.json
+│   ├── postcss.config.js
+│   ├── public
+│   ├── src
+│   │   ├── app
+│   │   ├── components
+│   │   ├── lib
+│   │   └── types
+│   ├── tailwind.config.js
+│   └── tsconfig.json
+├── README.md
+└── structure.txt
+
+10 directories, 11 files

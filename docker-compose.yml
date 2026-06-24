@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # SFM Core API Backend
+  sfm-core:
+    build:
+      context: ../sfm-core
+      dockerfile: Dockerfile
+    container_name: sfm-core-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    volumes:
+      - ../sfm-core:/app
+      - sfm-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - sfm-network
+
+  # Next.js Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    container_name: sfm-visualization
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://sfm-core:8000
+      - SFM_CORE_API_URL=http://sfm-core:8000
+    depends_on:
+      sfm-core:
+        condition: service_healthy
+    networks:
+      - sfm-network
+
+volumes:
+  sfm-data:
+    driver: local
+
+networks:
+  sfm-network:
+    driver: bridge
