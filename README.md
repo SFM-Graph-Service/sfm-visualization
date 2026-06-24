@@ -1,6 +1,9 @@
 # SFM Visualization
 
-Modern React/Next.js frontend for visualizing institutional analysis from the SFM Core API.
+Modern React/Next.js frontend for visualizing institutional analysis from the [SFM Core](https://github.com/SFM-Graph-Service/sfm-core) backend.
+
+**Backend Repository**: https://github.com/SFM-Graph-Service/sfm-core  
+**PyPI Package**: https://pypi.org/project/sfm-core/
 
 ## Features
 
